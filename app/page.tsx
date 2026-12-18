@@ -2750,7 +2750,7 @@ export default function Home() {
 
             {/* Search bar — may konting gap sa black bar */}
             {feedSubTab === 'foryou' && (
-              <div className="px-4 pt-2 pointer-events-auto">
+              <div className="px-4 pt-0.5 pointer-events-auto">
                 <input
                   type="text"
                   placeholder="Search caption, skill, or name..."
