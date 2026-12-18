@@ -1681,7 +1681,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 pointer-events-none" />
 
-                           <div className="absolute top-[5.75rem] sm:top-32 left-3 flex flex-col gap-1.5 z-20">
+                           <div className="absolute top-[5.25rem] sm:top-32 left-3 flex flex-col gap-1.5 z-20">
                 {worker.available_now && (
                   <div className="bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
                     <span className="w-1.5 h-1.5 bg-white rounded-full" />
@@ -1690,7 +1690,7 @@ export default function Home() {
                 )}
               </div>
 
-              <div className="absolute top-[5.75rem] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
+              <div className="absolute top-[5.25rem] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
                 <span className="text-[9px] font-semibold text-white/90 tracking-wider uppercase">{worker.level}</span>
               </div>
 
@@ -2706,7 +2706,7 @@ export default function Home() {
                                 {activeTab === 'feed' && (
           <div className="absolute top-0 left-0 right-0 z-50 flex flex-col pointer-events-none">
             {/* TOP BLACK BAR — hanggang dito lang, 48px height */}
-            <div className="w-full h-12 bg-black px-4 flex justify-between items-center pointer-events-auto">
+            <div className="w-full h-10 bg-black px-4 flex justify-between items-center pointer-events-auto">
               <h1 className="text-white font-semibold text-xl tracking-tight leading-none">Gig.</h1>
               <div className="flex items-center gap-3">
                 <button onClick={() => setIsNotifOpen(true)} className="relative text-white/80 hover:text-white transition-colors">
@@ -2750,15 +2750,15 @@ export default function Home() {
 
             {/* SEARCH BAR — dikit sa black bar, transparent background */}
             {feedSubTab === 'foryou' && (
-              <div className="px-4 mt-2 pointer-events-auto">
-                <input
-                  type="text"
-                  placeholder="Search caption, skill, or name..."
-                  value={searchQuery}
-                  onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full bg-black/40 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-white text-[13px] outline-none placeholder-white/40"
-                />
-              </div>
+              <div className="px-4 mt-0.5 pointer-events-auto">
+  <input
+    type="text"
+    placeholder="Search caption, skill, or name..."
+    value={searchQuery}
+    onChange={(e) => handleSearchChange(e.target.value)}
+    className="w-full bg-black/40 backdrop-blur-md border border-white/15 rounded-full px-4 py-1 text-white text-[13px] outline-none placeholder-white/40"
+  />
+</div>
             )}
           </div>
         )}
