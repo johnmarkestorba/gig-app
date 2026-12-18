@@ -2748,15 +2748,15 @@ export default function Home() {
               </div>
             </div>
 
-             {/* Search bar — may konting gap sa black bar */}
+                         {/* Search bar — may konting gap sa black bar */}
             {feedSubTab === 'foryou' && (
-              <div className="px-4 pt-0.5 pointer-events-auto">
+              <div className="px-4 pt-2 pointer-events-auto">
                 <input
                   type="text"
                   placeholder="Search caption, skill, or name..."
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full bg-black/40 backdrop-blur-md border border-white/15 rounded-full px-4 py-0.5   text-white text-[14px] outline-none placeholder-white/40"
+                  className="w-full bg-black/40 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 text-white text-[14px] outline-none placeholder-white/40"
                 />
               </div>
             )}
