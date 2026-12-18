@@ -2710,7 +2710,7 @@ export default function Home() {
       <div className="relative w-full h-[100dvh] sm:max-w-[400px] sm:h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
 
                 {activeTab === 'feed' && (
-          <div className="absolute top-0 w-full z-50 flex flex-col px-4 sm:px-5 pt-0 sm:pt-10 pb-1 sm:pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
+          <div className="absolute top-0 w-full z-50 flex flex-col px-4 sm:px-5 pt-3 sm:pt-10 pb-3 sm:pb-4 bg-black sm:bg-gradient-to-b sm:from-black/90 sm:to-transparent pointer-events-none">
             <div className="flex justify-between items-center mb-1 sm:mb-3">
               <h1 className="text-white font-semibold text-xl tracking-tight">Gig.</h1>
               <div className="flex items-center gap-3 pointer-events-auto">
