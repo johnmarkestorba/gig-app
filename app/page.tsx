@@ -2707,11 +2707,11 @@ export default function Home() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-black font-sans antialiased">
-      <div className="relative w-full max-w-[400px] h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
+    <div className="flex justify-center items-center min-h-[100dvh] bg-black font-sans antialiased">
+      <div className="relative w-full h-[100dvh] max-w-[400px] sm:h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
 
         {activeTab === 'feed' && (
-          <div className="absolute top-0 w-full z-50 flex flex-col px-5 pt-10 pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
+          <div className="absolute top-0 w-full z-50 flex flex-col px-5 pt-[calc(2.5rem+env(safe-area-inset-top))] pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
             <div className="flex justify-between items-center mb-3">
               <h1 className="text-white font-semibold text-xl tracking-tight">Gig.</h1>
               <div className="flex items-center gap-3 pointer-events-auto">
@@ -2777,7 +2777,7 @@ export default function Home() {
         </div>
 
         {/* THREADS-STYLE BOTTOM NAV */}
-        <div className="absolute bottom-0 w-full bg-black/95 backdrop-blur-xl border-t border-white/8 flex justify-around items-center pt-2 pb-5 px-2 z-50">
+        <div className="absolute bottom-0 w-full bg-black/95 backdrop-blur-xl border-t border-white/8 flex justify-around items-center pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom))] px-2 z-50">
           <button onClick={() => { setActiveTab('feed'); setFeedSubTab('foryou'); }} className={`p-3 transition-all active:scale-90 relative ${activeTab === 'feed' ? 'text-white' : 'text-white/40'}`}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={activeTab === 'feed' ? 2 : 1.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
@@ -3280,7 +3280,7 @@ export default function Home() {
                 </div>
               )}
 
-              <div className="p-3 pb-8 border-t border-white/8 flex gap-2 items-center shrink-0 bg-[#0a0a0a]">
+              <div className="p-3 pb-[calc(2rem+env(safe-area-inset-bottom))] border-t border-white/8 flex gap-2 items-center shrink-0 bg-[#0a0a0a]">
                 <input type="text" placeholder={replyingToComment ? "Write a reply..." : "Add a comment..."} value={commentInput} onChange={(e) => setCommentInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') handlePostComment(); }} className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-white text-sm outline-none focus:border-white/30 transition-colors placeholder-white/30" />
                 <button onClick={handlePostComment} disabled={isPostingComment || !commentInput.trim()} className="bg-white text-black px-4 py-2.5 rounded-full text-sm font-semibold disabled:opacity-40 active:scale-95 transition-transform">
                   {isPostingComment ? '...' : 'Post'}
@@ -3476,7 +3476,7 @@ export default function Home() {
               </div>
             )}
 
-            <form onSubmit={handleSendMessage} className="p-4 border-t border-white/8 bg-[#0a0a0a] flex gap-2 items-center">
+            <form onSubmit={handleSendMessage} className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/8 bg-[#0a0a0a] flex gap-2 items-center">
               <button type="button" onClick={() => fileInputRef.current?.click()} className="bg-white/5 border border-white/10 rounded-full w-10 h-10 flex items-center justify-center text-white/60 shrink-0 hover:bg-white/10 hover:text-white transition-colors" aria-label="Attach image">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
