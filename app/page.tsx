@@ -1677,11 +1677,11 @@ export default function Home() {
                   const el = videoRefs.current[worker.id];
                   if (el && el.paused) el.play().catch(() => {});
                 }}
-                className="absolute inset-0 w-full h-full object-contain bg-black cursor-pointer"
+                className="absolute inset-0 w-full h-full object-cover sm:object-contain bg-black cursor-pointer"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/90 pointer-events-none" />
 
-              <div className="absolute top-[calc(7.5rem+env(safe-area-inset-top))] sm:top-32 left-3 flex flex-col gap-1 z-20">
+              <div className="absolute top-[calc(6rem+env(safe-area-inset-top))] sm:top-32 left-3 flex flex-col gap-1 z-20">
                 {worker.available_now && (
                   <div className="bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
                     <span className="w-1.5 h-1.5 bg-white rounded-full" />
@@ -1696,11 +1696,11 @@ export default function Home() {
                 </button>
               </div>
 
-              <div className="absolute top-[calc(7.5rem+env(safe-area-inset-top))] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
+              <div className="absolute top-[calc(6rem+env(safe-area-inset-top))] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
                 <span className="text-[9px] font-semibold text-white/90 tracking-wider uppercase">{worker.level}</span>
               </div>
 
-              <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-20 left-3 right-20 z-10">
+              <div className="absolute bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-20 left-3 right-20 z-10">
                 <button
                   onClick={() => { setPublicProfileWorker(worker); setIsPublicProfileOpen(true); }}
                   className="flex items-center gap-2.5 mb-1.5 text-left"
@@ -1735,7 +1735,7 @@ export default function Home() {
                 
               </div>
 
-              <div className="absolute right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-24 z-20 flex flex-col items-end gap-2.5 sm:gap-4">
+              <div className="absolute right-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-24 z-20 flex flex-col items-end gap-2 sm:gap-4">
                 <button onClick={() => handleToggleLike(worker)} className={`flex flex-col items-center transition-transform active:scale-90 ${isLiked ? 'text-white' : 'text-white/80'}`}>
                   <svg className="w-8 h-8 drop-shadow-lg" fill={isLiked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -2711,7 +2711,7 @@ export default function Home() {
       <div className="relative w-full h-[100dvh] max-w-[400px] sm:h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
 
         {activeTab === 'feed' && (
-          <div className="absolute top-0 w-full z-50 flex flex-col px-3 sm:px-5 pt-[calc(0.5rem+env(safe-area-inset-top))] sm:pt-10 pb-2 sm:pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
+          <div className="absolute top-0 w-full z-50 flex flex-col px-3 sm:px-5 pt-[calc(0.25rem+env(safe-area-inset-top))] sm:pt-10 pb-1.5 sm:pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
             <div className="flex justify-between items-center mb-3">
               <h1 className="text-white font-semibold text-xl tracking-tight">Gig.</h1>
               <div className="flex items-center gap-3 pointer-events-auto">
@@ -2760,7 +2760,7 @@ export default function Home() {
                   placeholder="Search caption, skill, or name..."
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 text-white text-sm outline-none placeholder-white/30"
+                  className="w-full bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm outline-none placeholder-white/30"
                 />
               </div>
             )}
