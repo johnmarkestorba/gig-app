@@ -1681,7 +1681,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 pointer-events-none" />
 
-              <div className="absolute top-32 left-3 flex flex-col gap-1.5 z-20">
+              <div className="absolute top-28 sm:top-32 left-3 flex flex-col gap-1.5 z-20">
                 {worker.available_now && (
                   <div className="bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
                     <span className="w-1.5 h-1.5 bg-white rounded-full" />
@@ -1696,7 +1696,7 @@ export default function Home() {
                 </button>
               </div>
 
-              <div className="absolute top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
+              <div className="absolute top-28 sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
                 <span className="text-[9px] font-semibold text-white/90 tracking-wider uppercase">{worker.level}</span>
               </div>
 
@@ -2710,7 +2710,7 @@ export default function Home() {
       <div className="relative w-full h-[100dvh] sm:max-w-[400px] sm:h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
 
                 {activeTab === 'feed' && (
-          <div className="absolute top-0 w-full z-50 flex flex-col px-5 pt-10 pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
+          <div className="absolute top-0 w-full z-50 flex flex-col px-5 pt-2 sm:pt-10 pb-4 bg-gradient-to-b from-black/90 to-transparent pointer-events-none">
             <div className="flex justify-between items-center mb-2.5 sm:mb-3">
               <h1 className="text-white font-semibold text-xl tracking-tight">Gig.</h1>
               <div className="flex items-center gap-3 pointer-events-auto">
