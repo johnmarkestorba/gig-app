@@ -17,7 +17,6 @@ export default function Home() {
   const [mobile, setMobile] = useState('');
   const [role, setRole] = useState('client');
 
-  // Inline error + custom feedback modal (replaces toast)
   const [inlineError, setInlineError] = useState('');
   const [feedbackModal, setFeedbackModal] = useState<{ title: string; message: string; type?: 'success' | 'error' | 'info' } | null>(null);
   const showFeedback = (title: string, message: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -650,6 +649,7 @@ export default function Home() {
     }
     setIsPostingComment(false);
   };
+
   const handleDeleteComment = async (commentId: number) => {
     if (!confirm('Delete this comment?')) return;
     const { error } = await supabase.from('comments').delete().eq('id', commentId);
@@ -1360,9 +1360,7 @@ export default function Home() {
     setIsSubmittingVerification(false);
   };
 
-  // === END OF PART 1 ===
-  // I-paste ang PART 2 dito sa ibaba
-    if (authLoading) return (
+  if (authLoading) return (
     <div className="flex items-center justify-center min-h-screen bg-black text-white">
       <div className="flex flex-col items-center gap-3">
         <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
@@ -1620,7 +1618,7 @@ export default function Home() {
     });
   }
 
-    const renderFeed = () => {
+  const renderFeed = () => {
     if (dataLoading) return (
       <div className="flex h-full items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
@@ -1681,16 +1679,16 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 pointer-events-none" />
 
-                           <div className="absolute top-[5.75rem] sm:top-32 left-3 flex flex-col gap-1.5 z-20">
+              <div className="absolute top-[5.75rem] sm:top-32 left-3 flex flex-col gap-1.5 z-20">
                 {worker.available_now && (
-                  <div className="bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
+                  <div className="bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
                     <span className="w-1.5 h-1.5 bg-white rounded-full" />
                     Available Now
                   </div>
                 )}
               </div>
 
-              <div className="absolute top-[5.75rem] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/30">
+              <div className="absolute top-[5.75rem] sm:top-32 right-3 border border-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-md z-10 bg-black/60">
                 <span className="text-[9px] font-semibold text-white/90 tracking-wider uppercase">{worker.level}</span>
               </div>
 
@@ -1726,6 +1724,7 @@ export default function Home() {
                     ★ <span className="text-white font-semibold">{wStats.overall.toFixed(1)}</span> <span className="text-white/50">({wStats.count})</span>
                   </p>
                 )}
+                <p className="text-white text-[12px] font-bold bg-black/70 backdrop-blur-md inline-block px-2.5 py-0.5 rounded-full border border-white/25">{worker.price_range}</p>
               </div>
 
               <div className="absolute right-3 bottom-24 z-20 flex flex-col items-end gap-4">
@@ -1990,9 +1989,7 @@ export default function Home() {
     );
   };
 
-  // === END OF PART 2 ===
-  // I-paste ang PART 3 dito sa ibaba
-    const renderBookings = () => (
+  const renderBookings = () => (
     <div className="p-6 pt-12 h-full overflow-y-auto pb-24 bg-black hide-scrollbar">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-xl font-semibold text-white tracking-tight">Bookings</h1>
@@ -2090,7 +2087,7 @@ export default function Home() {
     </div>
   );
 
-      const renderProfile = () => {
+  const renderProfile = () => {
     const myBadgeRole = getBadgeRole(session.user.id);
     const roleLabel = currentRole === 'super_admin' ? 'Super Admin' : currentRole === 'admin' ? 'Admin' : currentRole === 'worker' ? 'Worker' : 'Client';
     const roleColor = currentRole === 'super_admin'
@@ -2141,6 +2138,7 @@ export default function Home() {
             </svg>
           </button>
         </div>
+
         {canToggleAvailable && (
           <div className="mb-6 bg-[#0a0a0a] border border-white/8 rounded-2xl p-4">
             <div className="flex items-center justify-between">
@@ -2318,7 +2316,7 @@ export default function Home() {
     const wStats = computeWorkerStats(w.user_id);
     const workerReviews = reviews.filter(r => r.worker_id === w.user_id);
     const workerVideos = workers.filter(x => x.user_id === w.user_id);
-    const cleanUsername = w.username && w.username !== '@' ? w.username : `@${(w.name || 'user').toLowerCase().replace(/s+/g, '')}`;
+    const cleanUsername = w.username && w.username !== '@' ? w.username : `@${(w.name || 'user').toLowerCase().replace(/\s+/g, '')}`;
     const badgeRole = getBadgeRole(w.user_id);
 
     return (
@@ -2675,9 +2673,7 @@ export default function Home() {
     );
   };
 
-  // === END OF PART 3 ===
-  // I-paste ang PART 4 dito sa ibaba
-    const todayLocalMin = (() => {
+  const todayLocalMin = (() => {
     const d = new Date();
     const pad = (n: number) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -2703,9 +2699,8 @@ export default function Home() {
     <div className="flex justify-center items-start sm:items-center min-h-[100dvh] bg-black font-sans antialiased">
       <div className="relative w-full h-[100dvh] sm:max-w-[400px] sm:h-[850px] bg-black overflow-hidden sm:rounded-[40px] sm:border sm:border-white/10 shadow-2xl">
 
-                                       {activeTab === 'feed' && (
+        {activeTab === 'feed' && (
           <div className="absolute top-0 left-0 right-0 z-50 flex flex-col pointer-events-none">
-            {/* 36px black bar lang — sakto sa Gig. + tabs */}
             <div className="w-full h-12 bg-black px-4 flex justify-between items-center pointer-events-auto">
               <h1 className="text-white font-semibold text-2xl tracking-tight leading-none">Gig.</h1>
               <div className="flex items-center gap-4">
@@ -2748,7 +2743,6 @@ export default function Home() {
               </div>
             </div>
 
-                         {/* Search bar — may konting gap sa black bar */}
             {feedSubTab === 'foryou' && (
               <div className="px-4 pt-1 pointer-events-auto">
                 <input
@@ -2756,7 +2750,7 @@ export default function Home() {
                   placeholder="Search caption, skill, or name..."
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full bg-transparent border border-white/20 rounded-full px-4 py-2 text-white text-[14px] outline-none placeholder-white/40"
+                  className="w-full bg-black/50 border border-white/20 rounded-full px-4 py-2 text-white text-[14px] outline-none placeholder-white/40"
                 />
               </div>
             )}
@@ -2772,7 +2766,6 @@ export default function Home() {
           {activeTab === 'profile' && renderProfile()}
         </div>
 
-        {/* THREADS-STYLE BOTTOM NAV */}
         <div className="absolute bottom-0 w-full bg-black/95 backdrop-blur-xl border-t border-white/8 flex justify-around items-center pt-2 pb-5 px-2 z-50">
           <button onClick={() => { setActiveTab('feed'); setFeedSubTab('foryou'); }} className={`p-3 transition-all active:scale-90 relative ${activeTab === 'feed' ? 'text-white' : 'text-white/40'}`}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={activeTab === 'feed' ? 2 : 1.5} viewBox="0 0 24 24">
@@ -3286,9 +3279,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* === END OF PART 4 === */}
-        {/* I-paste ang PART 5 dito sa ibaba */}
-                {manageWorker && (
+        {manageWorker && (
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm z-[150] flex items-center justify-center p-4">
             <div className="bg-[#0a0a0a] w-full max-w-[350px] rounded-3xl p-6 border border-white/10 shadow-2xl space-y-4">
               <div className="flex justify-between items-center">
@@ -3691,7 +3682,6 @@ export default function Home() {
                   <p className="text-rose-300/90 text-xs">{inlineError}</p>
                 </div>
               )}
-
               <div className="flex flex-col items-center gap-2 pb-3 border-b border-white/8">
                 <div className="w-24 h-24 rounded-full overflow-hidden border border-white/15 bg-white/5 flex items-center justify-center">
                   {newAvatar ? (
